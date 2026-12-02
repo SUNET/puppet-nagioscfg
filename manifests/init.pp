@@ -21,6 +21,7 @@ class nagioscfg(
 {
   exec { "${name}_reload_naemon":
     command     => '/usr/bin/systemctl reload sunet-naemon_monitor',
+    onlyif      => '/usr/bin/systemctl is-active --quiet sunet-naemon_monitor',
     refreshonly => true,
   }
 
