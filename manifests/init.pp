@@ -19,6 +19,8 @@ class nagioscfg(
 
 )
 {
+  warning('The nagioscfg module is deprecated and has moved to https://github.com/SUNET/puppet-sunet. Rename nagioscfg::* to sunet::nagioscfg::*; parameters are unchanged.')
+
   exec { "${name}_reload_naemon":
     command     => '/usr/bin/systemctl reload sunet-naemon_monitor',
     onlyif      => '/usr/bin/systemctl is-active --quiet sunet-naemon_monitor',
